@@ -11,65 +11,69 @@ License: MIT License
 
 <div class="entries">
 
-  <table>
-    <tbody>
-    <tr>
-      <td>
-        <style>table tr:nth-child(even) {
-          background-color: #c8ebee;
-        }</style>
+  <div class="mapmodal-table-wrapper">
+    <table id="metatable" class="mapmodal-table">
+      <colgroup>
+        <col class="mapmodal-col-label">
+        {% for d in current_page %}
+          <col class="mapmodal-col-value">
+        {% endfor %}
+      </colgroup>
+      <tbody>
+      {% for entry, values in entries_page.items %}
+        <tr{% if entry == 'has_access' %} class="mapmodal-row-actions"{% endif %}>
+          {% for value in values %}
 
-        <table id="metatable" class="outerPaginationTable table"
-               style="border: white; position: center">
-          <tbody>
-          {% for entry, values in entries_page.items %}
-            <tr>
-              {% for value in values %}
-
-                {% if entry == 'has_access' %}
-                  {% if forloop.first %}
-                    {% comment %}
-                    in the first loop add a empty column for the buttons {% endcomment %}
-                    <td></td>
+            {% if entry == 'has_access' %}
+              {% if forloop.first %}
+                {% comment %}
+                in the first loop add a empty column for the buttons {% endcomment %}
+                <td class="mapmodal-label-cell"></td>
+              {% endif %}
+              <td class="mapmodal-actions-cell">
+                <input id="show_data_preview{{ value.ssid }}" class="w3-btn-block mapmodal-btn mapmodal-btn-more"
+                       type="submit"
+                       onclick="vfw.html.moreInfoModal('{{ value.ssid }}')" data-toggle="tooltip"
+                       value="{% trans "More" %}"
+                       title="{% trans "Show more information about the dataset." %}">
+                <input type="submit"
+                  {% if value.access %}
+                       class="w3-btn-block mapmodal-btn store-button"
+                       onclick="vfw.sidebar.workspaceDataset('{{ value.ssid }}')"
+                       value="{% trans "Pass to datastore" %}" data-toggle="tooltip"
+                       title="{% trans "Put dataset to session datastore." %}"
+                  {% else %}
+                       class="w3-btn-block mapmodal-btn request-button"
+                       onclick="vfw.map.requestDataset('{{ value.ssid }}')"
+                       value="{% trans "Send request" %}" data-toggle="tooltip"
+                       title="{% trans "Send an access request to the data owner." %}"
                   {% endif %}
-                  <td>
-                    <a><b><input id="show_data_preview{{ value.ssid }}" class="w3-btn-block" type="submit"
-                                 onclick="vfw.html.moreInfoModal('{{ value.ssid }}')" data-toggle="tooltip"
-                                 value="{% trans "More" %}"
-                                 title="{% trans "Show more information about the dataset." %}">
-                    </b></a>
-                    <a><b><input type="submit"
-                      {% if value.access %}
-                                 class="w3-btn-block w3-btn-block:hover store-button"
-                                 onclick="vfw.sidebar.workspaceDataset('{{ value.ssid }}')"
-                                 value="{% trans "Pass to datastore" %}" data-toggle="tooltip"
-                                 title="{% trans "Put dataset to session datastore." %}"
-                      {% else %}
-                                 class="w3-btn-block w3-btn-block:hover request-button"
-                                 onclick="vfw.map.requestDataset('{{ value.ssid }}')"
-                                 value="{% trans "Send request" %}" data-toggle="tooltip"
-                                 title="{% trans "Send an access request to the data owner." %}"
-                      {% endif %}
-                    ></b></a>
-                  </td>
-                {% else %}
-                  {% if forloop.first %}
-                    {% comment %}
-                    in the first loop add row names {% endcomment %}
-                    <td><b>{{ entry }}</b></td>
-                  {% endif %}
-                  <td>{{ value }}</td>
-                {% endif %}
+                >
+              </td>
+            {% else %}
+              {% if forloop.first %}
+                {% comment %}
+                in the first loop add row names {% endcomment %}
+                <td class="mapmodal-label-cell"><b>{{ entry }}</b></td>
+              {% endif %}
+              <td class="mapmodal-value-cell">
+                <div class="mapmodal-cell-content">
+                  <span class="mapmodal-cell-text">{{ value }}</span>
+                  <button type="button" class="mapmodal-expand-btn" onclick="vfw.map.toggleCellExpand(this)"
+                          title="{% trans "Show full text" %}" aria-label="{% trans "Show full text" %}">
+                    <i class="fa fa-angle-down" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </td>
+            {% endif %}
 
-              {% endfor %}
-            </tr>
           {% endfor %}
-        </table>
-      </td>
-    </tr>
-    </tbody>
-  </table>
-  <div style="text-align:center;">
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="mapmodal-pagination-wrap">
 
     {#Pagination:#}
     {% if current_page.has_other_pages %}

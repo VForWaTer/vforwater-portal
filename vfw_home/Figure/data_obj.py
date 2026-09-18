@@ -402,18 +402,18 @@ class DataObject:
             row_after = self.dataframe.loc[self.dataframe.index.isin(np.array(self.__value_before_gap__) + 1)].copy()
 
             defectrow1 = pd.DataFrame(row_before['tstamp'] - self.timescale)
-            defectrow1['value'] = pd.NA
+            defectrow1['value'] = np.nan
             defectrow2 = pd.DataFrame(row_before['tstamp'])
             defectrow3 = pd.DataFrame(row_after['tstamp'])
             if self.data_format == '3D':
-                defectrow2['value'] = pd.NA
-                defectrow3['value'] = pd.NA
+                defectrow2['value'] = np.nan
+                defectrow3['value'] = np.nan
             else:
                 defectrow2['value'] = row_before[self.value_column]
                 defectrow3['value'] = row_after[self.value_column]
 
             defectrow4 = pd.DataFrame(row_after['tstamp'] + self.timescale)
-            defectrow4['value'] = pd.NA
+            defectrow4['value'] = np.nan
 
             # add column just to bring 'no data' in the right order
             defectrow1['orderCol'] = list(range(0, gap_length * 4, 4))
@@ -438,7 +438,7 @@ class DataObject:
             # combine new rows in one dataframe
             new_df_rows = pd.concat([row_before, row_after])
             # set all columns except tstamp to nan
-            new_df_rows.iloc[:, range(1, len(self.dataframe.columns))] = pd.NA
+            new_df_rows.iloc[:, range(1, len(self.dataframe.columns))] = np.nan
             # add new rows to dataframe and reset the index to integer
             self.dataframe = pd.concat([self.dataframe, new_df_rows]).sort_index().reset_index(drop=True)
             self.missing_data = pd.DataFrame({'tstamp': defect_x, self.value_column: defect_y})

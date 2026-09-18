@@ -22,15 +22,14 @@ License: MIT License
 
   <!-- Modal content -->
   <div class="w3-modal-content modal-body">
-    <div class="modal-header" id="modal-map-header">
+    <div id="modal-map-header" class="filter-header flex justify-between items-center">
+      <b>{% trans "Datasets at this location" %}</b>
+      <span class="fa fa-close cursor-pointer hover:text-slate-300 text-base"
+            title="{% trans "Close window" %}" onclick="vfw.map.closeMapModal()"></span>
     </div>
 
     <div id="infomodal_paginationTable">
       {% include 'vfw_home/mapmodal_entrieslist.html' %}
-    </div>
-    <div class="modal-footer" id="modal-map-footer">
-      <span-b class="modal-back" onclick="vfw.map.closeMapModal()">{% trans "Close" %}</span-b>
-      <h3></h3>
     </div>
   </div>
 
@@ -38,6 +37,7 @@ License: MIT License
 </body>
 <script>
   vfw.map.html.mapModal = document.getElementById("mapModal");
+  vfw.map.updateCellExpandButtons();
 
   /**
    * Close the map modal

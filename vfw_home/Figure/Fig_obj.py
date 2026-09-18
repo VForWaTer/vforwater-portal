@@ -108,9 +108,10 @@ class FigObject:
                 self.x_axis_label = "Time"
                 self.__set_mainplot__()
 
-            # Assume self.data is a list of DataObjects
+            # self.data is a list of DataObjects when plotting a group of datasets; self.dataObj is
+            # the one currently being plotted in this loop iteration (see __set_values__).
             print("self.data :", self.data)
-            if type(self.data) == DataObject:
+            if type(self.dataObj) == DataObject:
                 XYTimeseriesPlot(self.dataObj, self.mainplot, style)
             else :
                 try:

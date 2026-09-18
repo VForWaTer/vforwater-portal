@@ -78,6 +78,7 @@ vfw.map.buildMapModal = function (ids, page) {
             vfw.map.html.mapModal.style.display = "block";
             document.getElementById("infomodal_paginationTable").innerHTML = html;
             document.getElementById('infomodal_paginationTable').style.display = "block";
+            vfw.map.updateCellExpandButtons();
         })
         .fail(function (bug) {
             console.error('Bug! TODO: Remove this Layer!: ', bug)
@@ -86,6 +87,29 @@ vfw.map.buildMapModal = function (ids, page) {
         .always(function () {
             vfw.html.loaderOverlayOff();
         })
+}
+
+/**
+ * Toggle a dataset-info table cell between truncated (ellipsis) and fully expanded.
+ * Column widths stay fixed (table-layout: fixed), only the row height grows.
+ * @param {HTMLElement} btn - the expand/collapse button clicked inside the cell
+ */
+vfw.map.toggleCellExpand = function (btn) {
+    const cell = btn.closest('.mapmodal-value-cell');
+    const expanded = cell.classList.toggle('expanded');
+    btn.querySelector('i').className = expanded ? 'fa fa-angle-up' : 'fa fa-angle-down';
+}
+
+/**
+ * Only show the expand button on dataset-info table cells whose text is actually
+ * truncated, so short values (that fit the fixed column width) stay clean.
+ */
+vfw.map.updateCellExpandButtons = function () {
+    document.querySelectorAll('#infomodal_paginationTable .mapmodal-value-cell').forEach(function (cell) {
+        const text = cell.querySelector('.mapmodal-cell-text');
+        if (!text) return;
+        cell.dataset.truncatable = text.scrollWidth > text.clientWidth + 1;
+    });
 }
 
 vfw.map.source.getSourceVector = function (layerName) {

@@ -55,6 +55,143 @@ div.map {
     background-color: darkgreen;
 }
 
+/**
+* Table with dataset info shown in the map modal after clicking on a data point.
+*/
+#mapModal {
+    padding-top: 160px;
+}
+
+#mapModal .modal-body {
+    width: 70%;
+    margin: auto;
+}
+
+.mapmodal-table-wrapper {
+    width: 100%;
+    border-bottom: 2px solid #e4f1f2;
+}
+
+.mapmodal-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-family: "Raleway", sans-serif;
+    font-size: 13px;
+}
+
+.mapmodal-table tbody tr:last-child td {
+    padding-bottom: 14px;
+}
+
+.mapmodal-col-label {
+    width: 160px;
+}
+
+.mapmodal-table tbody tr {
+    border-bottom: 1px solid #e4f1f2;
+}
+
+.mapmodal-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.mapmodal-table tbody tr:nth-child(even) {
+    background-color: rgb(239, 251, 251);
+}
+
+.mapmodal-table tbody tr.mapmodal-row-actions {
+    background-color: transparent;
+}
+
+.mapmodal-label-cell {
+    padding: 8px 10px;
+    background-color: #eaf7f8;
+    color: #333;
+    vertical-align: top;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mapmodal-value-cell {
+    padding: 8px 10px;
+    vertical-align: top;
+}
+
+.mapmodal-cell-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.mapmodal-cell-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mapmodal-value-cell.expanded .mapmodal-cell-text {
+    overflow: visible;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.mapmodal-expand-btn {
+    flex: 0 0 auto;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: none;
+    border-radius: 3px;
+    background: transparent;
+    color: #7a7a7a;
+    cursor: pointer;
+    padding: 0;
+    margin-top: 1px;
+}
+
+.mapmodal-value-cell[data-truncatable="true"] .mapmodal-expand-btn {
+    display: inline-flex;
+}
+
+.mapmodal-expand-btn:hover {
+    color: #fff;
+    background-color: dodgerblue;
+}
+
+.mapmodal-actions-cell {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.mapmodal-btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 4px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.mapmodal-btn:last-child {
+    margin-bottom: 0;
+}
+
+.mapmodal-btn-more {
+    background-color: dodgerblue;
+}
+
+.mapmodal-pagination-wrap {
+    text-align: center;
+    padding-top: 10px;
+    padding-bottom: 4px;
+}
+
 .ol-attribution {
     font-size: x-small;
 }

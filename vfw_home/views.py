@@ -1130,6 +1130,11 @@ def previewplot(request):
             parts = webID[0:-1].split('[')
             webID = [f'db{id.strip()}' for id in parts[1].split(',')]
             access_ids = [id.strip() for id in parts[1].split(',')]
+        elif webID[0] == '[':
+            # grouped datasets are sent as a plain list, e.g. "[846, 847]" (see build_entries_dict)
+            ids = webID[1:-1].split(',')
+            webID = [f'db{i.strip()}' for i in ids]
+            access_ids = [i.strip() for i in ids]
         elif webID[0:2] == 'db':
             parts = [0, webID[2:]]
             entriesID = webID[2:]
@@ -1465,10 +1470,10 @@ class ShortInfoPaginationView(View):
             datasets = [int(datasets)]
 
         field = [
-            'title', 'id', 'uuid', 'variable__name', 'embargo', 'embargo_end'
+            'title', 'id', 'variable__name', 'embargo', 'embargo_end'
         ]
         field_name = {
-            'title': 'Title', 'variable__name': 'Variable name', 'id': 'ID', 'uuid': 'UUID',
+            'title': 'Title', 'variable__name': 'Variable name', 'id': 'ID',
             'embargo': 'Embargo', 'has_access': 'has_access', 'embargo_end': 'embargo_end'
         }
 
