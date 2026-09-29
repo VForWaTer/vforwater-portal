@@ -29,8 +29,10 @@ License: MIT License
 
   <!-- Modal content -->
   <div class="w3-modal-content modal-body">
-    <div class="modal-header" id="modal-header">
-      <h3 id="mod_head"></h3>
+    <div id="modal-header" class="filter-header flex justify-between items-center">
+      <b id="mod_head"></b>
+      <span class="fa fa-close cursor-pointer hover:text-slate-300 text-base"
+            title="{% trans "Close window" %}" onclick="vfw.html.infoModal.close()"></span>
     </div>
     <table>
       <tr>
@@ -38,10 +40,6 @@ License: MIT License
         <td><p id="mod_prev" class="modal-preview"></p></td>
       </tr>
     </table>
-    <div class="modal-footer" id="modal-footer">
-      <span-b class="modal-back" onclick="vfw.html.infoModal.close()">{% trans "Back" %}</span-b>
-      <h3></h3>
-    </div>
   </div>
 
 </div>

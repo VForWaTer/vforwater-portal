@@ -758,23 +758,22 @@ vfw.html.moreInfoModal = function (id) {
      * @param {dict} properties
      */
     function tableToModal(properties) {
-        let metaText = '<table>';
+        document.getElementById('mod_head').innerText = properties[gettext('Name')] || '';
+        let metaText = '<table class="moreinfo-table">';
         // loop over "properties" dict with metadata, build columns
         for (let j in properties) {
             if (j !== 'has_embargo' && j !== 'group_entry_ids') {
                 // TODO: compare with let values = eval('properties["' + j + '"]'); in buildPopupTextvfw why eval?
                 metaText += '<tr>' +
-                    '<td><div style="max-width:120px;"><b>' + j + '</b></div></td>' +
-                    '<td><div style="max-height:300px; max-width:320px; ' +
-                    'overflow-x: hidden; overflow-y:auto;">' + properties[j] + '</div></td>' +
+                    '<td class="moreinfo-label-cell"><b>' + j + '</b></td>' +
+                    '<td class="moreinfo-value-cell"><div class="moreinfo-value-inner">' + properties[j] + '</div></td>' +
                     '</tr>';
             } else if (j == 'has_embargo') {
-                metaText += '<tr>' +
-                    '<td colspan = "2">' + vfw.map.createStoreBtn(properties.id, properties.has_embargo) + '</td></tr>' +
-                    '<tr><td colspan = "2"><div style="height:20px"></div></td></tr>'
+                metaText += '<tr class="moreinfo-actions-row">' +
+                    '<td colspan = "2">' + vfw.map.createStoreBtn(properties.id, properties.has_embargo) + '</td></tr>'
             } else if (j == 'group_entry_ids') {
-                metaText += '<tr><td colspan = "2">' + vfw.map.showGroupBtn(properties.group_entry_ids) + '</td></tr>' +
-                    '<tr><td colspan = "2">' + vfw.map.storeGroupBtn( properties.group_entry_ids, properties.has_embargo) + '</td></tr>'
+                metaText += '<tr class="moreinfo-actions-row"><td colspan = "2">' + vfw.map.showGroupBtn(properties.group_entry_ids) + '</td></tr>' +
+                    '<tr class="moreinfo-actions-row"><td colspan = "2">' + vfw.map.storeGroupBtn( properties.group_entry_ids, properties.has_embargo) + '</td></tr>'
             }
         }
         document.getElementById('mod_dat_inf').innerHTML = metaText + '</table>';

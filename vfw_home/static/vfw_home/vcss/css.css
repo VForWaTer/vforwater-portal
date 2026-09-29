@@ -123,6 +123,57 @@ iframe {
     overflow-y: scroll;
 }
 
+/**
+* Metadata table shown in the "More" info modal (#infoModal) for a single dataset.
+*/
+.moreinfo-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: "Raleway", sans-serif;
+    font-size: 13px;
+}
+
+.moreinfo-table tr {
+    border-bottom: 1px solid #e4f1f2;
+}
+
+.moreinfo-table tr:last-child {
+    border-bottom: none;
+}
+
+.moreinfo-table tr:nth-child(even) {
+    background-color: rgb(239, 251, 251);
+}
+
+.moreinfo-table tr.moreinfo-actions-row {
+    background-color: transparent;
+}
+
+.moreinfo-label-cell {
+    padding: 8px 10px;
+    background-color: #eaf7f8;
+    color: #333;
+    vertical-align: top;
+    width: 120px;
+}
+
+.moreinfo-value-cell {
+    padding: 8px 10px;
+    vertical-align: top;
+}
+
+.moreinfo-value-inner {
+    max-width: 320px;
+    max-height: 300px;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.moreinfo-actions-row td {
+    padding: 10px;
+    text-align: center;
+}
+
 
 .result_modal-header, .work_modal-header,
 .result_modal-footer, .work_modal-footer {

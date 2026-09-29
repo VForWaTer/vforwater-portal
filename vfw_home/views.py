@@ -1685,14 +1685,11 @@ def show_info(request):
             has_pending_embargo(db_info[0][prefix + 'embargo'], db_info[0][prefix + 'embargo_end']))
         table[translation.gettext('Abstract')] = translation.gettext(db_info[0][prefix + 'abstract']) \
             if db_info[0][prefix + 'abstract'] else '-'
-        table['has_embargo'] = str(
-            has_pending_embargo(db_info[0][prefix + 'embargo'], db_info[0][prefix + 'embargo_end']))
-        table[translation.gettext('Group')] = translation.gettext(db_info[0][nm_prefix + 'group__title']) \
-            if db_info[0][nm_prefix + 'group__title'] else '-'
-        table['group_entry_ids'] = list(group_entry_ids)
 
+        # Properties intrinsic to this dataset itself, shown before the "Group" section below
+        # so they don't visually read as if they belong to the group.
         if db_info[0][prefix + 'datasource__spatial_scale__resolution'] is not None :
-        #     spatial_resolution_unit_symbol = Variables.objects.filter(name=variable_name).first().unit.symbol 
+        #     spatial_resolution_unit_symbol = Variables.objects.filter(name=variable_name).first().unit.symbol
             table[translation.gettext('Spatial Resolution')] = str(db_info[0][prefix + 'datasource__spatial_scale__resolution']) + " " + "m"
 
         if db_info[0][prefix + 'datasource__temporal_scale__resolution'] is not None :
@@ -1703,7 +1700,15 @@ def show_info(request):
         print("table 8: ", db_info[0][prefix + 'datasource__temporal_scale__observation_start'])
         table[translation.gettext('Observation Start')] = db_info[0][prefix + 'datasource__temporal_scale__observation_start'].strftime('%d %b %Y') if db_info[0][prefix + 'datasource__temporal_scale__observation_start'] else '-'
         table[translation.gettext('Observation End')] = db_info[0][prefix + 'datasource__temporal_scale__observation_end'].strftime('%d %b %Y') if db_info[0][prefix + 'datasource__temporal_scale__observation_end'] else '-'
-        
+
+        table[translation.gettext('Group')] = translation.gettext(db_info[0][nm_prefix + 'group__title']) \
+            if db_info[0][nm_prefix + 'group__title'] else '-'
+        table['group_entry_ids'] = list(group_entry_ids)
+
+        # Action buttons go last, at the very bottom of the modal.
+        table['has_embargo'] = str(
+            has_pending_embargo(db_info[0][prefix + 'embargo'], db_info[0][prefix + 'embargo_end']))
+
         return JsonResponse({'table': table, 'warning': warning})
     
     webID = request.GET.get('show_info')

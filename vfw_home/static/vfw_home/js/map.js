@@ -890,14 +890,17 @@ vfw.map.createMap = function () {
  * @param {string} embargo "True" or "False"
  */
 vfw.map.createStoreBtn = function (ssid, embargo) {
+    // ssid can be a single id or (for a merged/split dataset) an array of ids, so it must be
+    // embedded as a real JS literal via JSON.stringify - not string-concatenated, which mangles
+    // an array into a bare "776,777" via Array.toString() and breaks the request on the backend.
     if (embargo === "False" || vfw.map.UNBLOCKED_IDS.includes(ssid)) {
         return '<a><b><input class="w3-btn-block w3-btn-block:hover store-button" type="submit" ' +
-            'onclick=\"vfw.sidebar.workspaceDataset(\'' + ssid + '\')\" ' +
+            'onclick=\"vfw.sidebar.workspaceDataset(' + JSON.stringify(ssid) + ')\" ' +
             'value="' + gettext("Pass to datastore") + '" data-toggle="tooltip" ' +
             'title="' + gettext("Put dataset to session datastore.") + '"></b></a>'
     } else {
         return '<a><b><input class="w3-btn-block w3-btn-block:hover request-button" type="submit" ' +
-            'onclick=\"vfw.map.requestDataset(\'' + ssid + '\')\" ' +
+            'onclick=\"vfw.map.requestDataset(' + JSON.stringify(ssid) + ')\" ' +
             'value="' + gettext("Send request") + '" data-toggle="tooltip" ' +
             'title="' + gettext("Send an access request to the data owner.") + '"></b></a>'
     }
@@ -922,12 +925,12 @@ vfw.map.showGroupBtn = function (ssids) {
 vfw.map.storeGroupBtn = function (ssids, embargo) {
     if (ssids.length > 1 && (embargo === "False" || vfw.map.UNBLOCKED_IDS.includes(ssids))) {
         return '<a><b><input class="w3-btn-block w3-btn-block:hover store-button" type="submit" ' +
-            'onclick=\"vfw.sidebar.workspaceDataset(' + JSON.stringify(ssids) + '); vfw.html.infoModal.close()\" ' +
+            'onclick=\"vfw.sidebar.workspaceDataset(' + JSON.stringify(ssids) + ')\" ' +
             'value="' + gettext("Pass group to datastore") + '" data-toggle="tooltip" ' +
             'title="' + gettext("Select all ") + ssids.length + gettext(" datasets of one group.") + '"></b></a>'
     } else if (ssids.length > 1) {
         return '<a><b><input class="w3-btn-block w3-btn-block:hover request-button" type="submit" ' +
-            'onclick=\"vfw.map.requestDataset(' + JSON.stringify(ssids) + '); vfw.html.infoModal.close()\" ' +
+            'onclick=\"vfw.map.requestDataset(' + JSON.stringify(ssids) + ')\" ' +
             'value="' + gettext("Send group request") + '" data-toggle="tooltip" ' +
             'title="' + gettext("Send access request(s) to the data owner(s).") + '"></b></a>'
     } else {
