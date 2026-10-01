@@ -119,8 +119,10 @@ class QuickFilterForm(forms.Form):
     """
 
     # create menu objects
-    variables = forms.ModelMultipleChoiceField(widget=forms.SelectMultiple(
-        attrs={'onchange': 'vfw.html.getQuickSelection({"variables": $("#id_variables").val()});'}),
+    variables = forms.ModelMultipleChoiceField(widget=forms.CheckboxSelectMultiple(
+        attrs={'onchange': 'vfw.html.getQuickSelection({"variables": '
+                            '$("#id_variables input[name=variables]:checked").map(function () { return this.value; }).get()'
+                            '});'}),
         queryset=QuickFilterQuerySets.variables_qs)
 
     print('variable : ', QuickFilterQuerySets.variables_qs)

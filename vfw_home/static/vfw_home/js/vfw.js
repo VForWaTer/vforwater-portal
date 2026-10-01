@@ -677,6 +677,20 @@ vfw.html.loaderOverlayOff = function () {
 }
 
 /**
+ * Briefly flash an element (CSS class "flash", see filter.css) to draw attention to a value
+ * that just changed. Restarts the animation even if it's still running from a previous call.
+ *
+ * @param {string} selector
+ */
+vfw.html.flashElement = function (selector) {
+    const el = document.querySelector(selector);
+    if (!el) return;
+    el.classList.remove('flash');
+    void el.offsetWidth; // force reflow so the animation restarts
+    el.classList.add('flash');
+}
+
+/**
  * Show a small fixed top-center status message that auto-hides after `duration` ms.
  *
  * @param {string} msg
@@ -1245,6 +1259,17 @@ vfw.html.getQuickSelection = function (selection, showLimitNotice = true) {
                 } else {
                     $(".filter-dataset-count").css({'background-color': ''});
                 }
+                /** Briefly flash the count so it's visible a filter change actually did something. */
+                vfw.html.flashElement('.filter-dataset-count');
+
+                /** The "Filter result list" tab only re-renders while it's the active view (see
+                 * vfw.var.obj.selectedIds's _updateFilterTable). While on the Map tab, show a small
+                 * badge on that tab so it's clear its results are now out of date too. */
+                if (vfw.var.ACTIVEMAP) {
+                    let badge = document.getElementById('tableTabBadge');
+                    if (badge) badge.style.display = 'inline-block';
+                }
+
                 /** Show/hide the Pass-to-datastore button and limit notice. **/
                 $(".group-store-button").show();
                 if (showLimitNotice && json['total'] > 100) {

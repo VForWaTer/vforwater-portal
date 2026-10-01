@@ -12,13 +12,19 @@ License: MIT License
 {#{% get_current_language as LANGUAGE_CODE %}#}
 
 <form method="get" name="quickfilterform" id="quickfilter-form">
-  <p class="filter-dataset-count">{% trans "Available datasets" %} <strong>{{ total }}</strong></p>
+  <div class="filter-count-row">
+    <p class="filter-dataset-count">{% trans "Available datasets" %} <strong>{{ total }}</strong></p>
+    <button type="button" class="filter-reset-btn" onclick="window.location.href = window.location.pathname;"
+            title="{% trans "Clear all filters and show every dataset again." %}">
+      &#8635; {% trans "Reset" %}
+    </button>
+  </div>
 
   <div class="filter-items-list">
 
     <div class="filter-item">
-      <label class="filter-label" for="{{ quickfilter.variables.id_for_label }}">{{ quickfilter.variables.label }}</label>
-      <div class="filter-widget">{{ quickfilter.variables }}</div>
+      <label class="filter-label">{{ quickfilter.variables.label }}</label>
+      <div class="filter-widget filter-widget-checkboxes">{{ quickfilter.variables }}</div>
     </div>
 
     <div class="filter-item">

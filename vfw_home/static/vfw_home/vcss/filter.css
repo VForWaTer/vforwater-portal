@@ -134,17 +134,54 @@ button#quickfiltermore.collapsible.active::after {
     padding: 10px 12px 8px !important;
 }
 
-.filter-dataset-count {
-    font-size: 13px;
-    color: var(--filter-muted);
+.filter-count-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     margin: 0 0 10px;
     padding-bottom: 6px;
     border-bottom: 1px solid var(--filter-border);
 }
 
+.filter-dataset-count {
+    font-size: 13px;
+    color: var(--filter-muted);
+    margin: 0;
+}
+
 .filter-dataset-count strong {
     color: var(--filter-primary);
     font-weight: 700;
+}
+
+.filter-reset-btn {
+    background: none;
+    border: 1px solid var(--filter-border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--filter-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.filter-reset-btn:hover {
+    background-color: #edf6ff;
+    border-color: var(--filter-accent);
+}
+
+/* Briefly pulse the dataset count when a filter changes it, so the change is visible even
+   though the result is otherwise just a small text update. */
+@keyframes filterCountFlash {
+    0% { background-color: var(--color_Parent); }
+    100% { background-color: transparent; }
+}
+
+.filter-dataset-count.flash {
+    animation: filterCountFlash 900ms ease-out;
 }
 
 /* Each label + widget row */
@@ -182,6 +219,44 @@ button#quickfiltermore.collapsible.active::after {
 }
 
 .filter-item-check input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: var(--filter-primary);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* Variables widget: a scrollable list of checkboxes instead of a native multi-select box. */
+.filter-widget-checkboxes {
+    max-height: 170px;
+    overflow-y: auto;
+    border: 1px solid var(--filter-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    background-color: #fff;
+}
+
+.filter-widget-checkboxes div > div {
+    padding: 2px 0;
+}
+
+.filter-widget-checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--filter-text);
+    cursor: pointer;
+}
+
+.filter-widget-checkboxes label:hover {
+    color: var(--filter-primary);
+}
+
+.filter-widget-checkboxes input[type="checkbox"] {
     width: 14px;
     height: 14px;
     accent-color: var(--filter-primary);
@@ -233,9 +308,42 @@ button#quickfiltermore.collapsible.active::after {
     margin: 0 2px;
 }
 
-/* Date range slider track */
+/* Date range slider: re-skin the jQuery UI "smoothness" theme's default beige/gradient look
+   to match the rest of the filter menu, instead of overriding the whole global jquery-ui theme. */
 .filter-widget-date > div[id^="slider-date-range"] {
-    margin-top: 8px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+    height: 5px !important;
+    background: var(--filter-border) !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 3px !important;
+}
+
+.filter-widget-date > div[id^="slider-date-range"] .ui-slider-range {
+    background: var(--filter-accent) !important;
+    background-image: none !important;
+    border: none !important;
+}
+
+.filter-widget-date > div[id^="slider-date-range"] .ui-slider-handle {
+    width: 14px !important;
+    height: 14px !important;
+    top: -5px !important;
+    margin-left: -7px !important;
+    background: #fff !important;
+    background-image: none !important;
+    border: 2px solid var(--filter-primary) !important;
+    border-radius: 50% !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important;
+    outline: none !important;
+    cursor: pointer;
+}
+
+.filter-widget-date > div[id^="slider-date-range"] .ui-slider-handle:hover,
+.filter-widget-date > div[id^="slider-date-range"] .ui-slider-handle:focus {
+    background: var(--filter-bg) !important;
+    border-color: var(--filter-accent) !important;
 }
 
 .switch-field {

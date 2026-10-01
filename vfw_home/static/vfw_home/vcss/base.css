@@ -12,6 +12,20 @@ License: MIT License
     margin-top: 78px;
 }
 
+/* The main sidebar (#mySidenav) is position:fixed with height:100% from w3.css, which already
+   shifts it down via "bottom: -37px" to clear the top bar. The old approach of ALSO adding
+   margin-top: 37px on top of that double-shifted the box, pushing its bottom edge below the
+   viewport - since it's position:fixed, that overflow was unreachable by scrolling (its own
+   overflow:auto only scrolls what's inside its own bounds, not its bounds themselves), cutting
+   off the bottom of the sidebar (the Data store section). Using top + height:calc() instead
+   keeps the box's outer edges inside the viewport, so its internal scroll reaches everything. */
+#mySidenav {
+    top: 37px;
+    bottom: auto;
+    height: calc(100% - 37px);
+    margin-top: 0;
+}
+
 div.w3-main p {
     /*text-align: center;*/
 }
@@ -115,6 +129,18 @@ a.w3-hover-blue{padding: 0px}
 }
 .tab label.active{
   background-color: #ccc;
+}
+
+/* Small dot shown on a tab button to indicate its content changed elsewhere (e.g. a filter
+   updated the map while this tab wasn't active) and is now stale until reopened. */
+.tab-updated-badge {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background-color: #e63946;
+  vertical-align: middle;
 }
 
 /* Style the tab content */
