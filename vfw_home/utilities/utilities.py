@@ -32,6 +32,7 @@ import itertools
 import json
 import logging
 import re
+from datetime import timedelta
 from pathlib import Path
 
 import numpy as np
@@ -120,6 +121,68 @@ def human_readable_bool(bool_val):
         yesno = translation.gettext('Yes')
 
     return yesno
+
+
+def parse_iso8601_duration(duration_str):
+    """
+    Parse an ISO 8601 duration string into a timedelta object.
+
+    :param duration_str: A string representing a duration in ISO 8601 format.
+    :type duration_str: str
+    :return: A timedelta object representing the parsed duration.
+    :rtype: timedelta
+
+    The function removes the 'P' prefix and splits the string into date and time parts.
+
+    Example:
+
+    >>> parse_iso8601_duration('P3DT1H5M6S')
+    output : 3 days, 1:05:06
+
+    """
+    # Remove the 'P' and split into date and time parts
+    duration_str = duration_str[1:]
+    date_time_split = duration_str.split('T')
+    days, hours, minutes, seconds = 0, 0, 0, 0
+
+    # If there's a date component, parse it
+    if date_time_split[0]:
+        date_part = date_time_split[0]
+        days += int(date_part[:-1]) if date_part.endswith('D') else 0
+
+    # If there's a time component, parse it
+    if len(date_time_split) > 1:
+        time_part = date_time_split[1]
+        hours += int(time_part.split('H')[0]) if 'H' in time_part else 0
+        minutes += int(time_part.split('H')[-1].split('M')[0]) if 'M' in time_part else 0
+        seconds += int(time_part.split('M')[-1].split('S')[0]) if 'S' in time_part else 0
+
+    return timedelta(days=days, hours=hours, minutes=minutes, seconds=seconds)
+
+
+def format_duration_to_detailed_str(duration):
+    """
+    Format a duration object into a detailed string.
+
+    :param duration: A datetime.timedelta object representing the duration.
+    :type duration: datetime.timedelta
+
+    :return: A string representation of the duration in the format "days day(s), hours hour(s), minutes minute(s), seconds second(s)".
+    :rtype: str
+
+    If the duration has no days (Similarly for hours, minutes, seconds) , it will not be included in the string.
+    """
+    parts = []
+    days = duration.days
+    seconds = duration.seconds
+    hours, remainder = divmod(seconds, 3600)
+    minutes, seconds = divmod(remainder, 60)
+    if days: parts.append(f"{days} day{'s' if days > 1 else ''}")
+    if hours: parts.append(f"{hours} hour{'s' if hours > 1 else ''}")
+    if minutes: parts.append(f"{minutes} minute{'s' if minutes > 1 else ''}")
+    if seconds: parts.append(f"{seconds} second{'s' if seconds > 1 else ''}")
+
+    return ", ".join(parts) if parts else "0 seconds"
 
 
 def verbose_expiry_info(embargo, embargo_end):

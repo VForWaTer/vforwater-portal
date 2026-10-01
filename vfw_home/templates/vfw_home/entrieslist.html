@@ -11,113 +11,79 @@ License: MIT License
 
 <div id="entries" class="entries">
 
-  {#	<style>div.entries {height: 80%; width: 100%;}</style>#}
-
-  {#Table:#}
-  <table class="table table-bordered">
-    <thead>
-    <tr>
-      <td colspan="0">
-        <table class="outerPaginationTable">
-          <tr style="font-size: 90%; color: white; background-color: grey;">
-            <th></th>
-            <th class="col1">Title</th>
-            <th></th>
-            <th></th>
-            <th></th>
-          </tr>
-          <tr style="font-size: 90%;">
-            <td class="col1"></td>
-            <td>Abstract</td>
-            <td>Datatype</td>
-            <td>Temporal Scale</td>
-            <td>Spatial Scale</td>
-          </tr>
-          <tr style="font-size: 90%;">
-            <td class="col1"></td>
-            <td>Variable</td>
-            <td>Keywords</td>
-            <td>From</td>
-            <td>License</td>
-          </tr>
-          <tr style="font-size: 90%;">
-            <td class="col1"></td>
-            <td>Citation</td>
-            <td>Version</td>
-            <td>To</td>
-            <td>Has embargo</td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-    </thead>
-    <tbody>
-    {% for entry in entries %}
+  <div class="entrieslist-table-wrapper">
+    <table class="entrieslist-table">
+      <colgroup>
+        <col class="entrieslist-col-select">
+        <col class="entrieslist-col-title">
+        <col class="entrieslist-col-variable">
+        <col class="entrieslist-col-datatype">
+        <col class="entrieslist-col-temporal">
+        <col class="entrieslist-col-resolution">
+        <col class="entrieslist-col-id">
+        <col class="entrieslist-col-status">
+        <col class="entrieslist-col-actions">
+      </colgroup>
+      <thead>
       <tr>
-        <td colspan="0">
-{#          <table class="innerPaginationTable" draggable="true">#}
-          <table class="innerPaginationTable" id={{ entry.id }} draggable="true" ondragstart="dragstart_handler(event)">
-            <tr class=
-                        {% if entry.id in accessible_ids %} "embargoFalse">
-{#                        {% if ownData and entry.id in ownData %} "embargoFalse">#}
-                        {% else %} "embargo{{ entry.embargo }}">
-                        {% endif %}
-              <th></th>
-              <th title="{% trans "Title" %}" colspan="0"> {{ entry.title|ljust:"200" }} </th>
-              <th></th>
-              <th></th>
-              <th></th>
-            </tr>
-            <tr>
-{#              TODO: checkbox has no function yet, use it to group datasets for selection and preview #}
-{#              TODO: (how to group) over pagination? #}
-              <td><input type="checkbox" id="vehicle1" name="vehicle1" value="Bike"></td>
-              <td title="{% trans "Abstract" %}"><div style="max-height:100px; overflow-y:auto;"> {{ entry.abstract|default_if_none:"--" }} </div></td>
-{#              <td title="Abstract"> {{ entry.abstract }} </td>#}
-              <td title="{% trans "Datatype" %}"> {{ entry.datasource__datatype__name|capfirst|default_if_none:"--" }} </td>
-              <td title="{% trans "Temporal Scale" %}"> {{ entry.datasource__temporal_scale__resolution|default_if_none:"--" }} </td>
-              <td title="{% trans "Spatial Scale" %}"> {{ entry.datasource__spatial_scale__extent|default_if_none:"--" }} </td>
-            </tr>
-            <tr>
-              <td><a><b><input id="show_data_preview{{ entry.id }}" class="w3-btn-block" type="submit"
-                                 onclick="vfw.html.moreInfoModal('db{{ entry.id }}')" data-toggle="tooltip"
-                                 value="{% trans "More" %}"
-                                 title="{% trans "Show more information about the dataset." %}">
-                    </b></a></td>
-              <td title="{% trans "Variable" %}"> {{ entry.variable__name|capfirst }} ({{ entry.variable__symbol}}) [{{ entry.variable__unit__symbol}}]</td>
-              <td title="{% trans "Keywords" %}"> {{ entry.variable__keyword__value|default_if_none:"--"|lower|capfirst }} </td>
-              <td title="{% trans "From" %}"> {{ entry.datasource__temporal_scale__observation_start|default_if_none:"--" }} </td>
-              <td title={% if entry.license__short_title %} {{ entry.license__short_title }}
-              {%  else %} "{% trans "License"  %}" {% endif %}> {{ entry.license__title }} </td>
-            </tr>
-            <tr>
-              <td><a><b><input type="submit"
-                      {% if entry.id in accessible_ids %}
-                                 class="w3-btn-block w3-btn-block:hover store-button"
-                                 onclick="vfw.sidebar.workspaceDataset('db{{ entry.id }}')"
-                                 value="{% trans "Pass to datastore" %}" data-toggle="tooltip"
-                                 title="{% trans "Put dataset to session datastore." %}"
-                      {% else %}
-                                 class="w3-btn-block w3-btn-block:hover request-button"
-                                 onclick="vfw.map.requestDataset('db{{ entry.id }}')"
-                                 value="{% trans "Send request" %}" data-toggle="tooltip"
-                                 title="{% trans "Send an access request to the data owner." %}"
-                      {% endif %}
-                    ></b></a></td>
-              <td title="{% trans "Citation" %}"> {{ entry.citation|default_if_none:"--" }} </td>
-              <td title="{% trans "Version" %}" style="text-align: center;"> v{{ entry.version|default_if_none:"--" }} </td>
-              <td title="{% trans "To" %}"> {{ entry.datasource__temporal_scale__observation_end|default_if_none:"--" }} </td>
-              <td title="{% trans "Has embargo" %}"> {{ entry.embargo|yesno:"Yes,No" }} </td>
-            </tr>
-          </table>
-        </td>
+        <th></th>
+        <th>{% trans "Title" %}</th>
+        <th>{% trans "Variable" %}</th>
+        <th>{% trans "Datatype" %}</th>
+        <th>{% trans "Temporal coverage" %}</th>
+        <th>{% trans "Temporal Resolution" %}</th>
+        <th>{% trans "ID" %}</th>
+        <th>{% trans "Status" %}</th>
+        <th>{% trans "Actions" %}</th>
       </tr>
-    {% empty %}
-{#      <h1>Loading your data.</h1>#}
-      <h1>Nothing to show for your Selection.</h1>
-    {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+      {% for entry in entries %}
+        <tr id="{{ entry.id }}" draggable="true" ondragstart="dragstart_handler(event)">
+          <td class="entrieslist-select-cell">
+            <input type="checkbox" id="select_entry{{ entry.id }}" name="select_entry{{ entry.id }}">
+          </td>
+          <td title="{{ entry.title }}"><b>{{ entry.title }}</b></td>
+          <td>{{ entry.variable__name|capfirst }} ({{ entry.variable__symbol }}) [{{ entry.variable__unit__symbol }}]</td>
+          <td>{{ entry.datasource__datatype__name|default_if_none:"--"|capfirst }}</td>
+          <td>{{ entry.datasource__temporal_scale__observation_start|default_if_none:"--" }} &ndash; {{ entry.datasource__temporal_scale__observation_end|default_if_none:"--" }}</td>
+          <td>{{ entry.temporal_resolution_display|default_if_none:"--" }}</td>
+          <td>{{ entry.id }}</td>
+          <td>
+            {% if entry.id in accessible_ids %}
+              <span class="entrieslist-badge entrieslist-badge-open">{% trans "Open" %}</span>
+            {% else %}
+              <span class="entrieslist-badge entrieslist-badge-embargo">{% trans "Embargoed" %}</span>
+            {% endif %}
+          </td>
+          <td class="entrieslist-actions-cell">
+            <input id="show_data_preview{{ entry.id }}" class="w3-btn-block entrieslist-btn entrieslist-btn-more" type="submit"
+                   onclick="vfw.html.moreInfoModal('db{{ entry.id }}')" data-toggle="tooltip"
+                   value="{% trans "More" %}"
+                   title="{% trans "Show more information about the dataset." %}">
+            <input type="submit"
+              {% if entry.id in accessible_ids %}
+                   class="w3-btn-block entrieslist-btn store-button"
+                   onclick="vfw.sidebar.workspaceDataset('db{{ entry.id }}')"
+                   value="{% trans "Pass to datastore" %}" data-toggle="tooltip"
+                   title="{% trans "Put dataset to session datastore." %}"
+              {% else %}
+                   class="w3-btn-block entrieslist-btn request-button"
+                   onclick="vfw.map.requestDataset('db{{ entry.id }}')"
+                   value="{% trans "Send request" %}" data-toggle="tooltip"
+                   title="{% trans "Send an access request to the data owner." %}"
+              {% endif %}
+            >
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="9" class="entrieslist-empty">{% trans "Nothing to show for your Selection." %}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
 
   {#Pagination:#}
   {% if entries.has_other_pages %}

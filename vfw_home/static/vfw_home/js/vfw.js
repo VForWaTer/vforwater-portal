@@ -677,6 +677,41 @@ vfw.html.loaderOverlayOff = function () {
 }
 
 /**
+ * Show a small fixed top-center status message that auto-hides after `duration` ms.
+ *
+ * @param {string} msg
+ * @param {number} [duration=3000]
+ * @param {string} [color="#2c7"]
+ */
+vfw.html.showToast = function (msg, duration = 3000, color = "#2c7") {
+    let el = document.getElementById("vfw-toast");
+    if (!el) {
+        el = document.createElement("div");
+        el.id = "vfw-toast";
+        el.style.position = "fixed";
+        el.style.top = "20px";
+        el.style.left = "50%";
+        el.style.transform = "translateX(-50%)";
+        el.style.padding = "10px 15px";
+        el.style.borderRadius = "6px";
+        el.style.display = "none";
+        el.style.zIndex = "9999";
+        el.style.fontSize = "14px";
+        el.style.color = "white";
+        el.style.boxShadow = "0 2px 6px rgba(0,0,0,0.3)";
+        document.body.appendChild(el);
+    }
+    el.innerText = msg;
+    el.style.background = color;
+    el.style.display = "block";
+
+    clearTimeout(vfw.html.showToast.hideTimer);
+    vfw.html.showToast.hideTimer = setTimeout(() => {
+        el.style.display = "none";
+    }, duration);
+}
+
+/**
  * Load metadata and preview plot of dataset from server asynchronous.
  *
  * @param {string} id of dataset as string.
@@ -871,6 +906,8 @@ vfw.sidebar.workspaceDataset = function (id) {
         })
             .done(function (json) {
                 let stored = JSON.parse(sessionStorage.getItem("dataBtn")) || {};
+                let addedCount = 0;
+                let alreadyPresentCount = 0;
 
                 /** create an object for each requested dataset */
                 $.each(json['workspaceData'], function (k) {
@@ -878,8 +915,19 @@ vfw.sidebar.workspaceDataset = function (id) {
                      * TODO: Discuss if there might be a need to have different versions of one dataset? */
                     if (!(k in stored)) {
                         vfw.datasets.dataObjects[k] = new vfw.datasets.DataObj(json['workspaceData'][k]);
+                        addedCount++;
+                    } else {
+                        alreadyPresentCount++;
                     }
                 });
+
+                if (addedCount > 0 && alreadyPresentCount === 0) {
+                    vfw.html.showToast(gettext("The selected dataset/s were added to your datastore."), 3000, "#27ae60");
+                } else if (addedCount > 0 && alreadyPresentCount > 0) {
+                    vfw.html.showToast(gettext("Some datasets were already in your datastore."), 3000, "#f39c12");
+                } else if (addedCount === 0 && alreadyPresentCount > 0) {
+                    vfw.html.showToast(gettext("The dataset/s are already in your datastore."), 3000, "#f39c12");
+                }
             }) // function in sidebar.js
             .fail(function (json) {
                 console.warn('failed to get data for workspace: ', json)
