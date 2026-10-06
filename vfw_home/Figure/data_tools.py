@@ -82,13 +82,18 @@ def get_accessible_data(request: HttpRequest, requested_ids: list) -> (list, lis
             requested_ids = [requested_ids]
         elif isinstance(requested_ids, str):
             try:
+                # strip the 'db' prefix used throughout the frontend (e.g. 'db5371')
+                cleaned = requested_ids[2:] if requested_ids.startswith('db') else requested_ids
                 # Case 1: Single number as a string (e.g., '5371')
-                if requested_ids.isdigit():
-                    requested_ids = [int(requested_ids)]
+                if cleaned.isdigit():
+                    requested_ids = [int(cleaned)]
                 # Case 2: List of numbers as a string (e.g., '[914, 913, ...]')
-                elif requested_ids.startswith('[') and requested_ids.endswith(']'):
-                    # Remove the square brackets and split the string by commas
-                    requested_ids = [int(r_id.strip()) for r_id in requested_ids[1:-1].split(',')]
+                elif cleaned.startswith('[') and cleaned.endswith(']'):
+                    # Remove the square brackets and split the string by commas, stripping 'db' per item
+                    requested_ids = [
+                        int(r_id.strip()[2:] if r_id.strip().startswith('db') else r_id.strip())
+                        for r_id in cleaned[1:-1].split(',')
+                    ]
                 else:
                     raise ValueError(f"Invalid format for requested_ids: {requested_ids}")
             except ValueError as e:
@@ -144,7 +149,7 @@ def collect_selection(request, requested_id, startdate='', enddate=''):
     # TDOO: The results are all returned twice. Maybe because of split datasets?
     # Fix this somehow!
     result_dataset_groups = (NmEntrygroups.objects
-                             .values('entry__id', 'entry__uuid', 'entry__variable__name', 'entry__variable__symbol',
+                             .values('entry__id', 'entry__uuid', 'entry__title', 'entry__variable__name', 'entry__variable__symbol',
                                      'entry__variable__unit__symbol', 'entry__datasource__datatype__name', 'entry__datasource__path',
                                      'group__title', 'group_id', 'group__type__name',
                                      'entry__datasource__spatial_scale__extent').filter(pk__in=grouped_ids))  # .distinct()
@@ -152,7 +157,7 @@ def collect_selection(request, requested_id, startdate='', enddate=''):
     # not all datasets have a group ID, and datasets without group ID are not in NmEntrygroups, so they have to be
     # taken from Entries.
     result_dataset = (Entries.objects
-                      .values('id', 'uuid', 'variable__name', 'variable__symbol', 'variable__unit__symbol',
+                      .values('id', 'uuid', 'title', 'variable__name', 'variable__symbol', 'variable__unit__symbol',
                               'datasource__datatype__name', 'datasource__path','datasource__spatial_scale__extent')
                       .filter(pk__in=groupless_ids))
 
@@ -183,6 +188,7 @@ def collect_selection(request, requested_id, startdate='', enddate=''):
             data_location['coords'] = result_geometries_dict[dataset_id]['geom'].coords
 
             dataset_dict.update({dataset_id: {'name': dataset['variable__name'],
+                                              'datasetTitle': dataset['title'],
                                               'abbr': dataset['variable__symbol'],
                                               'unit': dataset['variable__unit__symbol'],
                                               'is_split': None,
@@ -229,6 +235,7 @@ def collect_selection(request, requested_id, startdate='', enddate=''):
                 data_location['coords'] = result_geometries_dict[dataset_id]['geom'].coords
 
                 dataset_dict.update({dataset_id: {'name': dataset['entry__variable__name'],
+                                                  'datasetTitle': dataset['entry__title'],
                                                   'abbr': dataset['entry__variable__symbol'],
                                                   'unit': dataset['entry__variable__unit__symbol'],
                                                   'is_split': True

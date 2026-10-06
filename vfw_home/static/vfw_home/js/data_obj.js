@@ -22,6 +22,7 @@ vfw.datasets.DataObj = class {
     name = "";
     unit = "";
     title = "";
+    datasetTitle = "";
     type = "";
     start = "";
     end = "";
@@ -43,6 +44,7 @@ vfw.datasets.DataObj = class {
             name: "",
             unit: "",
             title: "",
+            datasetTitle: "",  // the dataset's actual Entries.title, as opposed to the variable-description `title` used for the tooltip
             type: "",   // datatype for combining datasets in workspace
             start: "",  // min selection
             end: "",    // max selection
@@ -584,14 +586,20 @@ vfw.datasets.DataObj = class {
         if (this.url === '/workspace/') {
             dragHtml = 'draggable="true" ondragstart="dragstart_handler(event)"'
         }
+        /** the dataset's actual title; fall back to the condensed variable name if a title wasn't sent (e.g. drawn/uploaded selections) **/
+        let displayTitle = this.datasetTitle || this.htmlName;
         return `<li ` + dragHtml + ` class="ds-item" data-sessionstore=${this.storeKey} ` +
             `data-orgid="${this.orgID}" ` +
             `data-id="${this.orgID}" btnName="${this.htmlName}" ` +
             `data-btnName="${this.htmlName}" id="${this.htmlElementID()}">` +
             `<span class="ds-item__type-dot ${this.type}" title="Type: ${this.type}"></span>` +
             `<span class="ds-item__info">` +
-            `<span class="ds-item__name ${this.noData}" title="${this.title}">${this.htmlName}</span>` +
-            `<span class="ds-item__type-label">${this.type}</span>` +
+            `<span class="ds-item__name ${this.noData}" title="${this.title}">${displayTitle}</span>` +
+            `<span class="ds-item__meta">` +
+            `<span class="ds-item__meta-part">${this.type}</span>` +
+            `<span class="ds-item__meta-part">${this.name}</span>` +
+            `<span class="ds-item__meta-part">ID ${this.dbID}</span>` +
+            `</span>` +
             `</span>` +
             `<span class="ds-item__actions">` +
             `<a onclick="vfw.datasets.dataObjects['${this.orgID}'].showContextMenu('${this.orgID}')" ` +

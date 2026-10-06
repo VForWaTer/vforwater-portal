@@ -787,6 +787,30 @@ ul.w3-ul li.ds-item:last-child {
     letter-spacing: 0.4px;
 }
 
+/* Second line under the dataset title: type, variable, and id, separated by thin dividers. */
+.ds-item__meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 11px;
+    color: var(--filter-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.ds-item__meta-part {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ds-item__meta-part + .ds-item__meta-part {
+    padding-left: 6px;
+    border-left: 1px solid var(--filter-border);
+}
+
 /* Action buttons — hidden until row is hovered */
 .ds-item__actions {
     display: flex;

@@ -1210,8 +1210,8 @@ def previewplot(request):
                         print('\033[33mNo Data for dataset with entries ID:\033[0m ', entry_id)
             else:
                 if has_data(entriesID):
-                    # ids_data_on_path = cache.get('ids_data_on_path') or []
-                    if int(entriesID)  not in cache.get('ids_data_on_path')  :
+                    ids_data_on_path = cache.get('ids_data_on_path') or []
+                    if int(entriesID) not in ids_data_on_path:
                         print("DEBUG entriesID:", entriesID)
 
                         entry = Entries.objects.filter(pk=entriesID).values(
